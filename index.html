@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم مشويات أبو جنى</title>
+    <style>
+        :root { --bg:#110d0b; --surface:#1b1411; --card:#241b17; --border:#3a2a23; --gold:#ffb703; --fire:#ff5722; --text:#f8f5f2; --muted:#c2b6ae; --wa:#25d366; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:Tahoma,Arial,sans-serif; }
+        body { background:var(--bg); color:var(--text); padding-bottom:95px; line-height:1.5; }
+        header { position:sticky; top:0; z-index:40; background:rgba(24,15,11,.96); border-bottom:2px solid var(--fire); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .brand { font-size:1.2rem; font-weight:bold; color:var(--gold); }
+        .header-actions { display:flex; gap:8px; flex-wrap:wrap; }
+        .btn { border:none; border-radius:9px; padding:8px 13px; font-weight:bold; cursor:pointer; font-size:.9rem; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+        .btn-fire { background:var(--fire); color:#fff; }
+        .btn-gold { background:var(--gold); color:#16100d; }
+        .btn-dark { background:#312520; color:#fff; border:1px solid var(--border); }
+        .btn-wa { background:var(--wa); color:#fff; width:100%; padding:12px; font-size:1rem; }
+        .hero { text-align:center; padding:26px 14px; background:radial-gradient(circle at top,rgba(255,87,34,.18),transparent 65%); border-bottom:1px solid var(--border); }
+        .hero h1 { color:var(--gold); font-size:1.85rem; margin-bottom:6px; }
+        .hero .addr { color:var(--muted); font-size:.98rem; margin-bottom:12px; }
+        .phones { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+        .phone-chip { color:#fff; text-decoration:none; border:1px solid var(--gold); padding:7px 14px; border-radius:999px; font-weight:bold; font-size:.92rem; }
+        .wrap { max-width:1120px; margin:0 auto; padding:16px; }
+        .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+        .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+        .tab { background:var(--surface); color:var(--muted); border:1px solid var(--border); padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:bold; }
+        .tab.active { background:var(--fire); color:#fff; border-color:var(--fire); }
+        .search-box { min-width:220px; flex:1; max-width:300px; }
+        .search-box input { width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:#fff; }
+        .admin-panel { display:none; background:#221c12; border:1px solid var(--gold); border-radius:12px; padding:12px 14px; margin-bottom:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+        body.admin .admin-panel { display:flex; }
+        .section-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:20px; }
+        .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; border-right:4px solid var(--fire); padding-right:10px; }
+        .section-title { color:var(--gold); font-size:1.25rem; font-weight:bold; }
+        .section-count { color:var(--muted); font-size:.85rem; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:14px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; position:relative; }
+        .card img { width:100%; height:155px; object-fit:cover; background:#2d221d; }
+        .card-body { padding:12px; display:flex; flex-direction:column; flex:1; }
+        .card-title { color:var(--gold); font-size:1.05rem; font-weight:bold; margin-bottom:4px; }
+        .card-desc { color:var(--muted); font-size:.86rem; margin-bottom:12px; flex:1; }
+        .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+        .price { font-size:1.02rem; font-weight:bold; color:#fff; }
+        .admin-actions { display:none; position:absolute; top:8px; left:8px; gap:6px; z-index:5; }
+        body.admin .admin-actions { display:flex; }
+        .icon-btn { width:32px; height:32px; border-radius:50%; border:none; color:#fff; font-weight:bold; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+        .del-btn { background:#c62828; }
+        .edit-btn { background:#1976d2; }
+        .cart-list { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+        .cart-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#16110e; border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:.9rem; }
+        .qty-box { display:flex; align-items:center; gap:6px; }
+        .qty-btn { width:26px; height:26px; border-radius:6px; border:1px solid var(--border); background:#2b201b; color:#fff; font-weight:bold; cursor:pointer; }
+        .modal { display:none; position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.8); align-items:center; justify-content:center; padding:14px; }
+        .modal.show { display:flex; }
+        .modal-card { width:100%; max-width:440px; background:var(--surface); border:1px solid var(--fire); border-radius:14px; padding:18px; position:relative; max-height:90vh; overflow-y:auto; }
+        .close-x { position:absolute; top:10px; left:12px; background:none; border:none; color:var(--muted); font-size:1.5rem; cursor:pointer; }
+        .field { margin-bottom:10px; }
+        .field label { display:block; color:var(--muted); font-size:.86rem; margin-bottom:4px; }
+        .field input,.field textarea,.field select { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border); background:#110d0b; color:#fff; }
+        .img-preview { width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border); margin-top:6px; background:#110d0b; }
+        .err { color:#ff6b6b; font-size:.86rem; margin-bottom:8px; }
+        .bottom-bar { position:fixed; bottom:12px; left:12px; right:12px; max-width:520px; margin:0 auto; background:#1f1713; border:1px solid var(--border); border-radius:999px; padding:10px 16px; display:flex; align-items:center; justify-content:space-around; z-index:50; }
+        .bottom-bar a,.bottom-bar button { background:none; border:none; color:#fff; text-decoration:none; font-weight:bold; font-size:.92rem; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">🔥 مشويات أبو جنى</div>
+        <div class="header-actions">
+            <button type="button" class="btn btn-gold" id="btnCartTop">🛒 السلة (<span id="cartCountTop">0</span>)</button>
+            <button type="button" class="btn btn-dark" id="btnAdminOpen">⚙️ الإدارة</button>
+        </div>
+    </header>
+    <section class="hero">
+        <h1>مطعم مشويات أبو جنى</h1>
+        <p class="addr">المندرة قبلي - شارع المهداوي</p>
+        <div class="phones">
+            <a class="phone-chip" href="tel:01200032128">📞 01200032128</a>
+            <a class="phone-chip" href="tel:01063325334">📞 01063325334</a>
+        </div>
+    </section>
+    <main class="wrap">
+        <div class="admin-panel">
+            <strong style="color:var(--gold);">🔐 وضع الإدارة مفعّل (تعديل / حذف / إضافة)</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-fire" id="btnAddOpen">➕ إضافة صنف</button>
+                <button type="button" class="btn btn-dark" id="btnResetDefault">↩️ استعادة المنيو الأصلي</button>
+                <button type="button" class="btn btn-dark" id="btnLogout">خروج</button>
+            </div>
+        </div>
+        <div class="controls">
+            <div class="tabs" id="tabs">
+                <button type="button" class="tab active" data-cat="all">الكل</button>
+                <button type="button" class="tab" data-cat="meals">الوجبات</button>
+                <button type="button" class="tab" data-cat="grills">المشويات</button>
+                <button type="button" class="tab" data-cat="hawawshi">حواوشي</button>
+                <button type="button" class="tab" data-cat="mixed">أطباق مشكلة</button>
+            </div>
+            <div class="search-box"><input type="search" id="searchInput" placeholder="ابحث عن وجبة أو صنف..."></div>
+        </div>
+        <div id="sections"></div>
+    </main>
+    <div class="modal" id="loginModal"><div class="modal-card"><button type="button" class="close-x" data-close="loginModal">&times;</button><h3 style="color:var(--gold); margin-bottom:10px;">دخول الإدارة</h3><div class="field"><label>كلمة المرور</label><input type="password" id="passInput"></div><div class="err" id="passErr"></div><button type="button" class="btn btn-fire" style="width:100%;" id="btnLoginSubmit">دخول</button></div></div>
+    <div class="modal" id="itemModal"><div class="modal-card"><button type="button" class="close-x" data-close="itemModal">&times;</button><h3 style="color:var(--gold); margin-bottom:10px;" id="itemModalTitle">إضافة صنف جديد</h3><div class="field"><label>القسم</label><select id="itemCat"><option value="meals">الوجبات</option><option value="grills">المشويات</option><option value="hawawshi">حواوشي</option><option value="mixed">أطباق مشكلة</option></select></div><div class="field"><label>اسم الصنف</label><input type="text" id="itemName"></div><div class="field"><label>السعر (جنيه)</label><input type="number" id="itemPrice" min="1"></div><div class="field"><label>الوصف</label><textarea id="itemDesc" rows="2"></textarea></div><div class="field"><label>رفع صورة من الجهاز</label><input type="file" id="itemFile" accept="image/*"></div><div class="field"><label>أو رابط صورة (اختياري)</label><input type="text" id="itemImg" placeholder="https://..."><img id="itemPreview" class="img-preview" alt="معاينة الصورة"></div><div class="err" id="itemErr"></div><button type="button" class="btn btn-fire" style="width:100%;" id="btnSaveItem">حفظ التعديلات</button></div></div>
+    <div class="modal" id="cartModal"><div class="modal-card"><button type="button" class="close-x" data-close="cartModal">&times;</button><h3 style="color:var(--gold); margin-bottom:10px;">سلة الطلبات</h3><div class="cart-list" id="cartList"></div><div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--gold); margin-bottom:12px;"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div><div class="field"><label>الاسم</label><input type="text" id="oName"></div><div class="field"><label>رقم الموبايل</label><input type="tel" id="oPhone"></div><div class="field"><label>العنوان بالتفصيل</label><textarea id="oAddr" rows="2"></textarea></div><div class="err" id="orderErr"></div><button type="button" class="btn btn-wa" id="btnSendWa">إرسال الطلب عبر واتساب 🚀</button></div></div>
+    <div class="bottom-bar"><a href="tel:01200032128">📞 01200032128</a><button type="button" id="btnCartBottom">🛒 السلة (<span id="cartCountBottom">0</span>)</button><a href="https://wa.me/201200032128" target="_blank" rel="noopener" style="color:var(--wa);">💬 واتساب</a></div>
+    <script>
+    (function () {
+        var WA_PHONE = "201200032128", ADMIN_PASS = "557913", STORAGE_KEY = "abo_jana_menu_v5";
+        var IMG = {
+            chicken: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=600&q=80",
+            roast: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
+            kofta: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80",
+            kebab: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80",
+            sausage: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+            mombar: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+            hawawshi: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+            mahshi: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+            rice: "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=600&q=80",
+            pasta: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80",
+            grill: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+        };
+        var CATS = [{ key:"meals", title:"الوجبات" }, { key:"grills", title:"المشويات" }, { key:"hawawshi", title:"حواوشي" }, { key:"mixed", title:"أطباق مشكلة" }];
+        var DEFAULT_ITEMS = [
+            { id:1, cat:"meals", name:"ربع فراخ", price:110, desc:"سلطة + عيش + طحينة + أرز", img:IMG.chicken },
+            { id:2, cat:"meals", name:"ربع فرخة", price:120, desc:"سلطة + عيش + طحينة + أرز معمر", img:IMG.chicken },
+            { id:3, cat:"meals", name:"ربع فرخة روستو", price:140, desc:"سلطة + عيش + طحينة + أرز معمر", img:IMG.roast },
+            { id:4, cat:"meals", name:"ربع فرخة صدر", price:90, desc:"سلطة + عيش + طحينة + أرز", img:IMG.roast },
+            { id:5, cat:"meals", name:"ربع فرخة ورك", price:80, desc:"سلطة + عيش + طحينة + أرز", img:IMG.chicken },
+            { id:6, cat:"meals", name:"ربع كفتة", price:160, desc:"سلطة + عيش + طحينة + 1 مكرونة بشاميل", img:IMG.kofta },
+            { id:7, cat:"meals", name:"ربع كفتة", price:100, desc:"سلطة + عيش + طحينة + أرز معمر", img:IMG.kofta },
+            { id:8, cat:"meals", name:"ربع كفتة", price:90, desc:"سلطة + عيش + طحينة + أرز", img:IMG.kofta },
+            { id:9, cat:"meals", name:"ربع سجق", price:160, desc:"عيش + طحينة + مكرونة", img:IMG.sausage },
+            { id:10, cat:"grills", name:"فرخة", price:280, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.chicken },
+            { id:11, cat:"grills", name:"فرخة شيش", price:300, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.kebab },
+            { id:12, cat:"grills", name:"فرخة مخلية", price:300, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.roast },
+            { id:13, cat:"grills", name:"فرخة محشية", price:350, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.chicken },
+            { id:14, cat:"grills", name:"كفتة (1 كجم)", price:380, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.kofta },
+            { id:15, cat:"grills", name:"كباب (1 كجم)", price:750, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.kebab },
+            { id:16, cat:"grills", name:"شيش (1 كجم)", price:350, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.kebab },
+            { id:17, cat:"grills", name:"بانيه (1 كجم)", price:350, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.roast },
+            { id:18, cat:"grills", name:"روز بيف (1 كجم)", price:750, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.grill },
+            { id:19, cat:"grills", name:"سجق (1 كجم)", price:380, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.sausage },
+            { id:20, cat:"grills", name:"طرب مشوي", price:600, desc:"تقدم مع سلطة + عيش + طحينة + أرز", img:IMG.kebab },
+            { id:21, cat:"hawawshi", name:"حواوشي لحمة", price:35, desc:"حواوشي بلدي على الفحم", img:IMG.hawawshi },
+            { id:22, cat:"hawawshi", name:"حواوشي سدق", price:45, desc:"حواوشي سجق متبل على الفحم", img:IMG.hawawshi },
+            { id:23, cat:"hawawshi", name:"حواوشي بسطرمة", price:75, desc:"حواوشي بسطرمة على الفحم", img:IMG.hawawshi },
+            { id:24, cat:"mixed", name:"طبق محاشي كبير", price:70, desc:"أطباق مشكلة طازجة", img:IMG.mahshi },
+            { id:25, cat:"mixed", name:"أرز بسمتي كبير", price:50, desc:"أرز بسمتي مبهر", img:IMG.rice },
+            { id:26, cat:"mixed", name:"أرز بسمتي وسط", price:40, desc:"أرز بسمتي مبهر", img:IMG.rice },
+            { id:27, cat:"mixed", name:"أرز بسمتي صغير", price:30, desc:"أرز بسمتي مبهر", img:IMG.rice },
+            { id:28, cat:"mixed", name:"كرنب", price:80, desc:"محشي كرنب بلدي", img:IMG.mahshi },
+            { id:29, cat:"mixed", name:"مكرونة بشاميل كبير", price:90, desc:"مكرونة بشاميل", img:IMG.pasta },
+            { id:30, cat:"mixed", name:"ورق عنب", price:60, desc:"محشي ورق عنب", img:IMG.mahshi },
+            { id:31, cat:"mixed", name:"ورق عنب (كبير)", price:80, desc:"محشي ورق عنب", img:IMG.mahshi },
+            { id:32, cat:"mixed", name:"كيلو ممبار", price:210, desc:"ممبار بلدي محشي", img:IMG.mombar }
+        ];
+        var activeCat="all", searchQuery="", isAdmin=false, cart=[], editingId=null, uploadedImgData="";
+        function safeGet(){ try{return window.localStorage.getItem(STORAGE_KEY);}catch(e){return null;} }
+        function safeSet(v){ try{window.localStorage.setItem(STORAGE_KEY,v);}catch(e){} }
+        function loadItems(){ try{ var r=safeGet(); if(r){ var p=JSON.parse(r); if(Array.isArray(p)&&p.length) return p; } }catch(e){} return DEFAULT_ITEMS.slice(); }
+        var items=loadItems();
+        function saveItems(){ safeSet(JSON.stringify(items)); }
+        function openModal(id){ var el=document.getElementById(id); if(el) el.classList.add("show"); }
+        function closeModal(id){ var el=document.getElementById(id); if(el) el.classList.remove("show"); }
+        function addToCart(item){ for(var i=0;i<cart.length;i++){ if(cart[i].id===item.id){ cart[i].qty+=1; updateCartBadge(); return; } } cart.push({id:item.id,name:item.name,desc:item.desc,price:item.price,qty:1}); updateCartBadge(); }
+        function updateCartBadge(){ var t=0; for(var i=0;i<cart.length;i++) t+=cart[i].qty; document.getElementById("cartCountTop").textContent=t; document.getElementById("cartCountBottom").textContent=t; }
+        function renderCart(){
+            var list=document.getElementById("cartList"); list.innerHTML=""; var total=0;
+            if(!cart.length){ list.innerHTML='<div style="color:var(--muted);">السلة فارغة حالياً.</div>'; document.getElementById("cartTotal").textContent="0 جنيه"; return; }
+            cart.forEach(function(row,idx){
+                total+=row.price*row.qty; var div=document.createElement("div"); div.className="cart-row";
+                var info=document.createElement("div"); info.innerHTML='<strong>'+row.name+'</strong><br><small style="color:var(--muted);">'+row.price+' جنيه</small>';
+                var qb=document.createElement("div"); qb.className="qty-box";
+                var minus=document.createElement("button"); minus.type="button"; minus.className="qty-btn"; minus.textContent="-";
+                minus.addEventListener("click",function(){ row.qty-=1; if(row.qty<=0) cart.splice(idx,1); updateCartBadge(); renderCart(); });
+                var qt=document.createElement("span"); qt.textContent=row.qty;
+                var plus=document.createElement("button"); plus.type="button"; plus.className="qty-btn"; plus.textContent="+";
+                plus.addEventListener("click",function(){ row.qty+=1; updateCartBadge(); renderCart(); });
+                qb.appendChild(minus); qb.appendChild(qt); qb.appendChild(plus); div.appendChild(info); div.appendChild(qb); list.appendChild(div);
+            });
+            document.getElementById("cartTotal").textContent=total+" جنيه";
+        }
+        function openItemModal(item){
+            editingId = item ? item.id : null; uploadedImgData = "";
+            document.getElementById("itemErr").textContent = "";
+            document.getElementById("itemFile").value = "";
+            document.getElementById("itemModalTitle").textContent = item ? "تعديل الصنف" : "إضافة صنف جديد";
+            document.getElementById("itemCat").value = item ? item.cat : (activeCat==="all"?"meals":activeCat);
+            document.getElementById("itemName").value = item ? item.name : "";
+            doument.getElementById("itemPrice").value = item ? item.price : "";
+            document.getElementById("itemDesc").value = item ? item.desc : "";
+            var imgVal = item ? item.img : "";
+            document.getElementById("itemImg").value = imgVal.indexOf("data:")===0 ? "" : imgVal;
+            document.getElementById("itemPreview").src = imgVal || IMG.grill;
+            openModal("itemModal");
+        }
+        function renderMenu(){
+            var container=document.getElementById("sections"); container.innerHTML=""; var q=searchQuery.trim().toLowerCase();
+            CATS.forEach(function(cat){
+                if(activeCat!=="all"&&activeCat!==cat.key) return;
+                var filtered=items.filter(function(it){ if(it.cat!==cat.key) return false; if(!q) return true; return (it.name+" "+it.desc).toLowerCase().indexOf(q)!==-1; });
+                var box=document.createElement("section"); box.className="section-box";
+                var head=document.createElement("div"); head.className="section-head"; head.innerHTML='<h2 class="section-title">'+cat.title+'</h2><span class="section-count">'+filtered.length+' صنف</span>';
+                box.appendChild(head); var grid=document.createElement("div"); grid.className="grid";
+                if(!filtered.length){ grid.innerHTML='<div style="color:var(--muted);">لا توجد أصناف مطابقة.</div>'; }
+                else {
+                    filtered.forEach(function(it){
+                        var card=document.createElement("article"); card.className="card";
+                        var act=document.createElement("div"); act.className="admin-actions";
+                        var edit=document.createElement("button"); edit.type="button"; edit.className="icon-btn edit-btn"; edit.textContent="✏️"; edit.title="تعديل";
+                        edit.addEventListener("click",function(){ if(isAdmin) openItemModal(it); });
+                        var del=document.createElement("button"); del.type="button"; del.className="icon-btn del-btn"; del.textContent="✕"; del.title="حذف";
+                        del.addEventListener("click",function(){ if(!isAdmin) return; items=items.filter(function(x){return x.id!==it.id;}); saveItems(); renderMenu(); });
+                        act.appendChild(edit); act.appendChild(del); card.appendChild(act);
+                        var img=document.createElement("img"); img.src=it.img||IMG.grill; img.alt=it.name;
+                        img.onerror=function(){ this.onerror=null; this.src=IMG.grill; }; card.appendChild(img);
+                        var body=document.createElement("div"); body.className="card-body";
+                        body.innerHTML='<div class="card-title">'+it.name+'</div><div class="card-desc">'+it.desc+'</div>';
+                        var foot=document.createElement("div"); foot.className="card-foot";
+                        var price=document.createElement("span"); price.className="price"; price.textContent=it.price+" جنيه";
+                        var addBtn=document.createElement("button"); addBtn.type="button"; addBtn.className="btn btn-fire"; addBtn.textContent="أضف للسلة";
+                        addBtn.addEventListener("click",function(){ addToCart(it); renderCart(); openModal("cartModal"); });
+                        foot.appendChild(price); foot.appendChild(addBtn); body.appendChild(foot); card.appendChild(body); grid.appendChild(card);
+                    });
+                }
+                box.appendChild(grid); container.appendChild(box);
+            });
+        }
+        document.getElementById("itemFile").addEventListener("change",function(){
+            var file=this.files&&this.files[0]; if(!file) return;
+            var reader=new FileReader();
+            reader.onload=function(ev){ uploadedImgData=ev.target.result; document.getElementById("itemPreview").src=uploadedImgData; };
+            reader.readAsDataURL(file);
+        });
+        document.getElementById("itemImg").addEventListener("input",function(){
+            if(!uploadedImgData){ document.getElementById("itemPreview").src=this.value.trim()||IMG.grill; }
+        });
+        document.getElementById("tabs").addEventListener("click",function(e){ var btn=e.target.closest(".tab"); if(!btn) return; activeCat=btn.getAttribute("data-cat"); document.querySelectorAll("#tabs .tab").forEach(function(t){t.classList.remove("active");}); btn.classList.add("active"); renderMenu(); });
+        document.getElementById("searchInput").addEventListener("input",function(){ searchQuery=this.value; renderMenu(); });
+        document.querySelectorAll("[data-close]").forEach(function(btn){ btn.addEventListener("click",function(){ closeModal(btn.getAttribute("data-close")); }); });
+        document.getElementById("btnCartTop").addEventListener("click",function(){ renderCart(); openModal("cartModal"); });
+        document.getElementById("btnCartBottom").addEventListener("click",function(){ renderCart(); openModal("cartModal"); });
+        document.getElementById("btnSendWa").addEventListener("click",function(){
+            if(!cart.length){ document.getElementById("orderErr").textContent="أضف صنفاً واحداً على الأقل في السلة."; return; }
+            var name=document.getElementById("oName").value.trim(), phone=document.getElementById("oPhone").value.trim(), addr=document.getElementById("oAddr").value.trim();
+            document.getElementById("orderErr").textContent="";
+            var lines=["*طلب جديد - مشويات أبو جنى*"], total=0;
+            cart.forEach(function(r){ var sub=r.price*r.qty; total+=sub; lines.push("- "+r.name+" ("+r.desc+") × "+r.qty+" = "+sub+" جنيه"); });
+            lines.push("*الإجمالي: "+total+" جنيه*");
+            if(name) lines.push("الاسم: "+name); if(phone) lines.push("الموبايل: "+phone); if(addr) lines.push("العنوان: "+addr);
+            window.open("https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+        });
+        document.getElementById("btnAdminOpen").addEventListener("click",function(){ document.getElementById("passErr").textContent=""; document.getElementById("passInput").value=""; openModal("loginModal"); });
+        document.getElementById("btnLoginSubmit").addEventListener("click",function(){ if(document.getElementById("passInput").value===ADMIN_PASS){ isAdmin=true; document.body.classList.add("admin"); closeModal("loginModal"); } else { document.getElementById("passErr").textContent="كلمة المرور غير صحيحة."; } });
+        document.getElementById("btnLogout").addEventListener("click",function(){ isAdmin=false; document.body.classList.remove("admin"); });
+        document.getElementById("btnAddOpen").addEventListener("click",function(){ if(isAdmin) openItemModal(null); });
+        document.getElementById("btnSaveItem").addEventListener("click",function(){
+            if(!isAdmin) return;
+            var name=document.getElementById("itemName").value.trim(), price=Number(document.getElementById("itemPrice").value), desc=document.getElementById("itemDesc").value.trim(), cat=document.getElementById("itemCat").value, urlImg=document.getElementById("itemImg").value.trim();
+            if(!name||!price||price<=0){ document.getElementById("itemErr").textContent="اكتب اسم الصنف وسعراً صحيحاً."; return; }
+            var existing=editingId ? items.find(function(x){return x.id===editingId;}) : null;
+            var finalImg = uploadedImgData || urlImg || (existing ? existing.img : IMG.grill);
+            if(existing){ existing.cat=cat; existing.name=name; existing.price=price; existing.desc=desc||"مشويات على الفحم"; existing.img=finalImg; }
+            else { items.unshift({id:Date.now(),cat:cat,name:name,price:price,desc:desc||"مشويات على الفحم",img:finalImg}); }
+            saveItems(); closeModal("itemModal"); renderMenu();
+        });
+        document.getElementById("btnResetDefault").addEventListener("click",function(){ if(!isAdmin) return; items=DEFAULT_ITEMS.slice(); saveItems(); renderMenu(); });
+        renderMenu(); updateCartBadge();
+    })();
+    </script>
+</body>
+</html>
